@@ -22,6 +22,7 @@ Repository: https://github.com/omydragon/YDLee-Robot_Trade_Game
 | `results/reproduction/` | Re-evaluation of the pilot-study policies embedded in the simulator, and re-runs of the pilot factorial and offering-reward cells. |
 | `results/gradcheck.json` | Finite-difference check of the manually derived gradients. |
 | `results/results.json` | All statistics reported in the paper. |
+| `results/wdl.json` | Win/draw/loss counts and two-level bootstrap 95% intervals (training runs, then evaluation games), produced by `experiments/wdl.py` from the stored per-game results. |
 | `results/figures/` | Figures 3–5 of the paper, generated from the data above. |
 
 ## Reproducing the experiments
@@ -37,6 +38,7 @@ python3 clonalg.py 1 runs                                      # CLONALG, seed 1
 node evalpol.js rule 0 repro/rule_g0.jsonl - 4 20                               # rule-vs-rule reference
 node evalpol.js mappo_s0 0 ev/mappo_s0.jsonl runs/mappo_seed0_it150.json 4 20   # 120 evaluation games
 python3 analysis.py all                                        # statistics -> results.json
+cd .. && python3 experiments/wdl.py                            # W/D/L and bootstrap intervals -> results/wdl.json
 ```
 
 Evaluation uses the 120 fixed game seeds `70000 + 100N + k` (N = 1…6, k = 0…19), sides alternated, offering reward 4.
